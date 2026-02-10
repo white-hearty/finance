@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SalaryPilot — Умный планировщик зарплаты</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="background-glow"></div>
+    <main class="app-shell">
+      <header class="hero glass">
+        <div>
+          <p class="badge">AI Budget Companion • 2026 style</p>
+          <h1>SalaryPilot</h1>
+          <p class="subtitle">
+            Локальный помощник для учёта зарплаты, обязательных платежей и повседневных трат.
+          </p>
+        </div>
+        <div class="hero-actions">
+          <button id="clearData" class="btn ghost">Очистить данные</button>
+        </div>
+      </header>
+
+      <section class="grid two-cols">
+        <article class="card glass">
+          <h2>1) Зарплата</h2>
+          <label for="salary">Сумма зарплаты (₽)</label>
+          <input id="salary" type="number" min="0" step="100" placeholder="Например: 150000" />
+          <button id="saveSalary" class="btn primary">Сохранить зарплату</button>
+        </article>
+
+        <article class="card glass">
+          <h2>2) Добавить трату</h2>
+          <div class="form-grid">
+            <div>
+              <label for="category">Категория</label>
+              <select id="category">
+                <option value="ЖКХ">ЖКХ</option>
+                <option value="Еда">Еда</option>
+                <option value="Такси">Такси</option>
+                <option value="Кредиты">Кредиты</option>
+                <option value="Здоровье">Здоровье</option>
+                <option value="Развлечения">Развлечения</option>
+                <option value="Прочее">Прочее</option>
+              </select>
+            </div>
+            <div>
+              <label for="amount">Сумма (₽)</label>
+              <input id="amount" type="number" min="0" step="10" placeholder="2500" />
+            </div>
+          </div>
+          <label for="note">Комментарий</label>
+          <input id="note" type="text" maxlength="80" placeholder="Например: Платёж по кредиту" />
+          <button id="addExpense" class="btn primary">Добавить</button>
+        </article>
+      </section>
+
+      <section class="stats grid four-cols">
+        <article class="stat-card glass">
+          <p>Зарплата</p>
+          <h3 id="salaryStat">0 ₽</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Потрачено</p>
+          <h3 id="spentStat">0 ₽</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Осталось</p>
+          <h3 id="leftStat">0 ₽</h3>
+        </article>
+        <article class="stat-card glass">
+          <p>Норма на день</p>
+          <h3 id="dailyStat">0 ₽</h3>
+        </article>
+      </section>
+
+      <section class="grid two-cols">
+        <article class="card glass">
+          <h2>Расходы за месяц</h2>
+          <ul id="expenseList" class="expense-list"></ul>
+        </article>
+
+        <article class="card glass ai-block">
+          <h2>AI рекомендации</h2>
+          <div id="aiAdvice" class="ai-advice"></div>
+          <h3>Структура бюджета</h3>
+          <ul id="allocationPlan" class="allocation-plan"></ul>
+        </article>
+      </section>
+    </main>
+
+    <template id="expenseItemTemplate">
+      <li class="expense-item">
+        <div>
+          <strong class="expense-category"></strong>
+          <p class="expense-note"></p>
+        </div>
+        <div class="expense-right">
+          <span class="expense-amount"></span>
+          <button class="delete-btn">Удалить</button>
+        </div>
+      </li>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
